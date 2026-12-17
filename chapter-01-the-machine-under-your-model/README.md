@@ -5,6 +5,11 @@
 **Core idea:** a model is just a big file on a Linux computer. Learn to find it
 and read it, and you can fix it.
 
+**In plain words:** an AI **model** is the part of an AI app that has learned something, saved
+as one big file. It is made of billions of small numbers it learned, called **parameters**.
+So you can work out its size: 8 billion parameters × 2 bytes each ≈ 16 GB. That's one file
+bigger than a whole movie, and you'll learn to find it, measure it and spot a wasted copy.
+
 **Memory hook:** File at rest. Process at work.
 
 ~45 min · 6 sections · 1 lab
