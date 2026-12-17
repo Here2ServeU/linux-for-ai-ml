@@ -9,6 +9,46 @@ Go in order. After each step, compare your screen with **You should see**.
 
 ---
 
+## 0. Watch the setup video for your computer
+
+Before anything else, watch the one for your computer. It shows every click.
+
+| Your computer | Video | Length |
+|---|---|---|
+| Mac | [How to Install Git, Python and Visual Studio Code on Mac](https://www.youtube.com/watch?v=8ZIiXg4XOY0) | about 16 min |
+| Windows | [How to Install Git, Python and Visual Studio Code on Windows](https://www.youtube.com/watch?v=f091sbQSv7I) | about 28 min |
+
+> **One difference for this course:** the videos install VS Code, Git and Python on your
+> computer. Here, VS Code is the only thing that goes on your computer. Git and Python go
+> *inside your Linux shell* (step 2 below), because that's where the labs run.
+
+More setup videos: [youtube.com/@BuildWithEmmanuelN](https://www.youtube.com/@BuildWithEmmanuelN).
+
+## Your first 10 minutes in a terminal
+
+The **terminal** is a window where you type instructions instead of clicking. Each
+instruction is called a **command**. You type it (or paste it), press **Enter**, and read
+the answer.
+
+- **The grey boxes in this course are commands.** Copy one line, paste it, press **Enter**,
+  read the answer, then do the next line.
+- **Pasting:** `Cmd + V` on a Mac. In the Ubuntu window on Windows, right-click.
+- **When it asks for your password, nothing appears as you type.** That's normal. Type it
+  and press **Enter**.
+- **Text after a `#` is a note for you.** You don't need to type it.
+- **It's finished when you can type again.** To stop a command that is still running, press
+  `Ctrl + C` (on a Mac too).
+
+Try your first command once your Linux shell is open (step 1). Type it and press **Enter**:
+
+```bash
+echo hello
+```
+
+**You should see** `hello`. You just talked to the machine.
+
+---
+
 ## 1. Get a Linux shell
 
 Pick one. Details for each are in [setup/README.md](setup/README.md).
@@ -29,7 +69,8 @@ goes on your computer. It connects to your Linux shell; each guide shows how.
 
 ## 2. Install Git, Python and make (inside your Linux shell)
 
-Safe to run even if you already have them:
+Safe to run even if you already have them. (`make` is optional: it only runs shortcuts.
+Every lab shows the full commands, so you can always type them by hand instead.)
 
 ```bash
 sudo apt update && sudo apt install -y git python3 make

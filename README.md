@@ -66,6 +66,18 @@ This is a foundations course, so everything runs free on your laptop. Stages 3 a
 (ship it to a real cloud, then harden it) begin in *Zero to AI/ML Systems Engineering*,
 Chapter 07.
 
+## Prerequisites
+
+No IT experience needed. Watch the setup video for your computer first:
+
+| Your computer | Video | Length |
+|---|---|---|
+| Mac | [How to Install Git, Python and Visual Studio Code on Mac](https://www.youtube.com/watch?v=8ZIiXg4XOY0) | about 16 min |
+| Windows | [How to Install Git, Python and Visual Studio Code on Windows](https://www.youtube.com/watch?v=f091sbQSv7I) | about 28 min |
+
+For this course, only VS Code goes on your computer; Git and Python go inside your Linux
+shell. [START-HERE.md](START-HERE.md) shows you how, step by step.
+
 ## Start here
 
 **New to the terminal?** Begin with [START-HERE.md](START-HERE.md). It gets you a Linux
