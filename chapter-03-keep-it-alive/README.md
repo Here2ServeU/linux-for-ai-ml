@@ -1,4 +1,6 @@
-# Module 3 · Keep It Alive
+# Chapter 03 · Keep It Alive
+
+**Labels:** Runs free on your laptop · No account, no money · Called **Module 3** in the videos and slides
 
 **Core idea:** the right-hand box from Module 1 — *process at work*. A running
 model is a process with a PID. Learn to find it, watch it and stop it safely.
@@ -15,6 +17,23 @@ model is a process with a PID. Learn to find it, watch it and stop it safely.
 | 04 | Keep It Running | ~9 min | `systemd` services, `journalctl` logs, restart on failure. |
 | 05 | Build It: Rescue a Slow Server | ~12 min | Find the runaway process, free the memory, keep the model server up. |
 
+
+## The two stages of this chapter
+
+| Stage | Question | Where | Cost | Shortcut |
+|---|---|---|---|---|
+| **1. Do the lab** | Can I solve it myself? | Your laptop (`~/ai-lab`) | Free | `make local`, `make reset`, `make clean` |
+| **2. Check it** | Does the whole lab still work, end to end? | Your laptop (a throwaway copy) | Free | `make check` |
+
+**`make` is the shortcut, not the lesson.** Type the commands in the lab below by hand first,
+so you know what each one does. After that, `make help` in this folder lists the shortcuts.
+`make check` solves a throwaway copy of the slow server and must end with **GREEN**. It never
+touches your own `~/ai-lab`. Stages 3 and 4 (ship to the cloud, harden it) start in
+*Zero to AI/ML Systems Engineering*, Chapter 07.
+
+> **Watching the videos?** They show `cd ~/linux-for-ai-ml/modules/module-3/scripts`. That path
+> still works: it points to this chapter's `stage-1-local/` folder.
+
 ---
 
 ## The lab: rescue a slow server
@@ -30,12 +49,12 @@ The lab uses ordinary processes that you own. It needs no root and no
 cd ~/linux-for-ai-ml && git pull && bash setup/doctor.sh
 ```
 
-New here? Follow Step 1 in [Module 1](../module-1/README.md#step-1--get-the-lab-check-your-machine) first.
+New here? Follow Step 1 in [Module 1](../chapter-01-the-machine-under-your-model/README.md#step-1--get-the-lab-check-your-machine) first.
 
 ### Step 2 · Start the server
 
 ```bash
-cd ~/linux-for-ai-ml/modules/module-3/scripts && python3 make_lab.py
+cd ~/linux-for-ai-ml/chapter-03-keep-it-alive/stage-1-local && python3 make_lab.py
 cd ~/ai-lab && cat README-FIRST.txt
 ```
 
@@ -152,7 +171,7 @@ That's why, on a real server, you stop a service with `systemctl stop`, not
 ### Practice again
 
 ```bash
-cd ~/linux-for-ai-ml/modules/module-3/scripts && python3 make_lab.py --reset
+cd ~/linux-for-ai-ml/chapter-03-keep-it-alive/stage-1-local && python3 make_lab.py --reset
 ```
 
 Goal: all three missions, model server still up, in under 5 minutes.
@@ -162,7 +181,7 @@ Goal: all three missions, model server still up, in under 5 minutes.
 Done with the lab? Stop every lab process and remove the folder:
 
 ```bash
-cd ~/linux-for-ai-ml/modules/module-3/scripts && python3 make_lab.py --clean
+cd ~/linux-for-ai-ml/chapter-03-keep-it-alive/stage-1-local && python3 make_lab.py --clean
 pgrep -l 'llm-serve|data-loader|cache-warmer' || echo "all stopped"
 ```
 
