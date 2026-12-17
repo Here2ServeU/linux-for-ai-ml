@@ -94,11 +94,11 @@ else
   bad "free disk in \$HOME: $((free_kb / 1024)) MB (need 1 GB)" "du -sh ~/* | sort -h, then clean up the biggest thing"
 fi
 
-# Optional: GPU (not needed for Modules 1-3)
+# Optional: GPU (not needed for Chapters 01-03)
 if command -v nvidia-smi >/dev/null 2>&1; then
   info "GPU: $(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null | head -1)"
 else
-  info "no NVIDIA GPU found (fine: Modules 1-3 run on CPU)"
+  info "no NVIDIA GPU found (fine: Chapters 01-03 run on CPU)"
 fi
 
 echo

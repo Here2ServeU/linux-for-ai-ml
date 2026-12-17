@@ -1,4 +1,6 @@
-# Module 2 · Feed the Model
+# Chapter 02 · Feed the Model
+
+**Labels:** Runs free on your laptop · No account, no money · Called **Module 2** in the videos and slides
 
 **Core idea:** most training jobs that die at 97% died before they started.
 Disk, permissions and secrets: a three-part pre-flight check stops that.
@@ -18,6 +20,23 @@ Disk, permissions and secrets: a three-part pre-flight check stops that.
 [WORKBOOK.md](WORKBOOK.md) is where you write your answers as you go.
 The slides are in [slides/](slides/) as a PDF: [Linux_AI_ML_Module_2_Student.pdf](slides/Linux_AI_ML_Module_2_Student.pdf).
 All three follow the same steps in the same order.
+
+
+## The two stages of this chapter
+
+| Stage | Question | Where | Cost | Shortcut |
+|---|---|---|---|---|
+| **1. Do the lab** | Can I solve it myself? | Your laptop (`~/ai-job`) | Free | `make local`, `make reset`, `make clean` |
+| **2. Check it** | Does the whole lab still work, end to end? | Your laptop (a throwaway copy) | Free | `make check` |
+
+**`make` is the shortcut, not the lesson.** Type the commands in the lab below by hand first,
+so you know what each one does. After that, `make help` in this folder lists the shortcuts.
+`make check` solves a throwaway copy of the training job and must end with **GREEN**. It never
+touches your own `~/ai-job`. Stages 3 and 4 (ship to the cloud, harden it) start in
+*Zero to AI/ML Systems Engineering*, Chapter 07.
+
+> **Watching the videos?** They show `cd ~/linux-for-ai-ml/modules/module-2/scripts`. That path
+> still works: it points to this chapter's `stage-1-local/` folder.
 
 ---
 
@@ -56,12 +75,12 @@ bash setup/doctor.sh        # check Linux, Python, Git and disk
 
 - On **Codespaces** the repo lives somewhere else: use `cd /workspaces/linux-for-ai-ml` instead.
 - `cd` says `No such file or directory`? You don't have the repo yet. Follow Step 1 in
-  [Module 1](../module-1/README.md#step-1--get-the-lab-check-your-machine) first.
+  [Module 1](../chapter-01-the-machine-under-your-model/README.md#step-1--get-the-lab-check-your-machine) first.
 
 ### Step 2 · Build the training job
 
 ```bash
-cd ~/linux-for-ai-ml/modules/module-2/scripts   # the Module 2 scripts
+cd ~/linux-for-ai-ml/chapter-02-feed-the-model/stage-1-local   # the Module 2 scripts
 python3 make_job.py                              # builds ~/ai-job
 cd ~/ai-job                                      # walk into the job
 cat README-FIRST.txt                             # read the briefing
@@ -275,7 +294,7 @@ older than 7 days (`find scratch -name '*.tmp' -mtime +7`).
 ### Practice again
 
 ```bash
-cd ~/linux-for-ai-ml/modules/module-2/scripts
+cd ~/linux-for-ai-ml/chapter-02-feed-the-model/stage-1-local
 python3 make_job.py --reset
 ```
 
@@ -287,7 +306,7 @@ Done with the lab? Remove the practice job (about 40 MB), and clear any
 token you exported:
 
 ```bash
-cd ~/linux-for-ai-ml/modules/module-2/scripts
+cd ~/linux-for-ai-ml/chapter-02-feed-the-model/stage-1-local
 python3 make_job.py --clean
 unset HF_TOKEN
 ```

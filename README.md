@@ -1,4 +1,4 @@
-# Linux for AI-ML Systems
+# Linux for AI/ML Systems
 
 **Every model is a file on a Linux machine. Learn to read the machine.**
 
@@ -9,102 +9,100 @@ stop being scared of the server underneath.
 📚 **Part of the T2S course library at [transformed2succeed.com/membership](https://www.transformed2succeed.com/membership).**
 Subscribe once and get access to **all** T2S courses.
 
-> File at rest. Process at work.
-> First question on any broken server: **file problem, or process problem?**
+Everything here is written in plain, everyday language. If a smart
+12-year-old couldn't follow it, we wrote it wrong.
 
 ---
 
-## The course
+## The one picture to keep in your head
 
-| Module | Title | You'll be able to | Status |
+**A Linux server is a house, and your model lives in it.**
+
+| In the house | On the server |
+|---|---|
+| The house | One Linux machine (your laptop's Linux, a cloud server, a GPU box) |
+| The rooms, one job each | Folders from `/`: `/home`, `/etc`, `/var/log`, `/dev`, `/proc` |
+| Things stored in the rooms | **Files at rest**: models, datasets, configs, logs |
+| People working in the house | **Processes at work**: the model server, the data loader |
+| The check before a big job | The pre-flight: Will it fit? Can it read? Is it secret? |
+
+> File at rest. Process at work.
+> First question on any broken server: **file problem, or process problem?**
+
+## The three promises
+
+By the end of the course you can keep three promises on any server you've never seen:
+
+1. **I can find it.** Measure the disk, find the model, read the logs, spot the duplicate.
+2. **I can feed it.** Before a training job starts, prove it will fit, can read its data, and keeps its secrets out of the configs.
+3. **I can keep it alive.** Find the process that is slowing the server, stop it safely, and keep the model server up.
+
+## The journey (3 chapters)
+
+Each chapter adds **one block** to the [course map](COURSE_MAP.md). Tick it off in [PROGRESS.md](PROGRESS.md).
+
+| Ch | Chapter | You'll be able to | Status |
 |:-:|---|---|:-:|
-| 1 | [The Machine Under Your Model](modules/module-1) | Walk onto a server you've never seen and find 3 problems | ✅ Ready |
-| 2 | [Feed the Model](modules/module-2) | Run a disk, permissions and secrets pre-flight before a training job | ✅ Ready |
-| 3 | [Keep It Alive](modules/module-3) | Find, watch and stop the processes that serve your model | ✅ Ready |
+| 01 | [The Machine Under Your Model](chapter-01-the-machine-under-your-model) | Walk onto a server you've never seen and find 3 problems | ✅ Ready |
+| 02 | [Feed the Model](chapter-02-feed-the-model) | Run a disk, permissions and secrets pre-flight before a training job | ✅ Ready |
+| 03 | [Keep It Alive](chapter-03-keep-it-alive) | Find, watch and stop the processes that serve your model | ✅ Ready |
 
-Each module is ~45 minutes: short sections, one idea each, and a lab that
-scores you at the end.
+Each chapter is ~45 minutes: short sections, one idea each, and a lab that
+scores you at the end. The videos and slides call them **Module 1, 2 and 3**.
 
-## Before you start: prerequisites
+### Every chapter, the same two stages
 
-Install these **in this order**. Where each one goes matters.
+| Stage | Question | Where | Cost |
+|---|---|---|---|
+| **1. Do the lab** | Can I solve it myself? | Your laptop | Free |
+| **2. Check it** | Does the whole lab work, end to end? | Your laptop | Free |
 
-**On your computer** (Windows / Mac / Chromebook)
+Every chapter has the same layout (see the [chapter template](docs/CHAPTER_TEMPLATE.md)) and
+the same `make` commands: `make local`, `make reset`, `make clean`, `make check`.
+**`make` is the shortcut, not the lesson.** Each README shows the real commands first.
+Type them by hand once, then let `make` repeat them.
 
-1. **A Linux shell.** Pick one (details in [setup/README.md](setup/README.md)):
+This is a foundations course, so everything runs free on your laptop. Stages 3 and 4
+(ship it to a real cloud, then harden it) begin in *Zero to AI/ML Systems Engineering*,
+Chapter 07.
 
-   | Your computer | Quick start | Full guide |
-   |---|---|---|
-   | Any (browser only) | This repo → **Code → Codespaces → Create** | [codespaces.md](setup/codespaces.md) |
-   | Windows | `wsl --install -d Ubuntu-24.04` | [windows.md](setup/windows.md) |
-   | Mac | `brew install --cask multipass` then `multipass launch 24.04 --name ailab` | [mac.md](setup/mac.md) |
-   | Linux | Your normal terminal | [linux.md](setup/linux.md) |
-   | Chromebook | Settings → Developers → Linux | [chromebook.md](setup/chromebook.md) |
+## Start here
 
-2. **VS Code** (optional): https://code.visualstudio.com. It's the only package that
-   goes on your computer. It connects to your Linux shell; each guide shows how.
+**New to the terminal?** Begin with [START-HERE.md](START-HERE.md). It gets you a Linux
+shell on any computer and runs the course health check. Then open
+[Chapter 01](chapter-01-the-machine-under-your-model).
 
-**Inside your Linux shell**
+Keep the [GLOSSARY](GLOSSARY.md) open in a second tab, and the
+[cheat sheet](docs/cheatsheet.md) for every command in the course on one page.
 
-3. **Git and Python.** Install them in step 1 below.
-
-> ⚠️ Don't install Git or Python on Windows or macOS for this course. Linux
-> can't see programs installed there, so you'd still get `command not found`.
-
-## Start in 3 steps
-
-All commands run **inside your Linux shell**.
-
-**1. Install Git and Python** (safe to run even if you already have them)
-
-```bash
-sudo apt update && sudo apt install -y git python3
-```
-
-Fedora, Arch or another distro? Use the command in [setup/linux.md](setup/linux.md).
-Codespaces users can skip this step.
-
-**2. Get the repo and check your machine**
-
-```bash
-git clone https://github.com/Here2ServeU/linux-for-ai-ml
-cd linux-for-ai-ml && bash setup/doctor.sh
-```
-
-Every line should say `OK`.
-
-**3. Start Module 1**
-
-```bash
-cd modules/module-1/scripts && python3 make_server.py
-cd ~/ai-server && cat README-FIRST.txt
-```
-
-## What you need
-
-- A Linux shell (Ubuntu 24.04 is what we test on)
-- Git and Python 3.9+ *inside* that Linux shell (step 1 installs them; nothing to install on Windows/macOS)
-- VS Code is optional: every lab runs in a plain terminal
-- About 1 GB free disk — labs are scaled down on purpose (1 MB here = 1 GB on a real server)
-- No GPU needed
-
-## Repo map
+## How to read this repo
 
 ```
 linux-for-ai-ml/
+├── START-HERE.md       # set up your computer, once
+├── COURSE_MAP.md       # the house: every block, its picture, its real name
+├── PROGRESS.md         # tick each block as it turns green
+├── GLOSSARY.md         # every new word, in plain language
+├── CHANGELOG.md        # what changed, and when
+├── Makefile            # make help · make tools · make check (all chapters)
 ├── setup/              # doctor.sh + how to get Linux on any computer
-├── modules/
-│   ├── module-1/       # The Machine Under Your Model (lab + guide)
-│   ├── module-2/       # Feed the Model (lab + guide + workbook + slides)
-│   └── module-3/       # Keep It Alive (lab + guide)
-├── docs/cheatsheet.md  # every command from the course on one page
+├── chapter-01-the-machine-under-your-model/
+│   ├── README.md       # the lesson and the lab guide
+│   ├── Makefile        # make local · reset · clean · check
+│   ├── stage-1-local/  # the lab scripts you run
+│   ├── tests/          # Stage 2: the end-to-end check
+│   └── docs/           # build-along sheet
+├── chapter-02-feed-the-model/   # same layout + WORKBOOK.md + slides/
+├── chapter-03-keep-it-alive/    # same layout
+├── docs/               # chapter template + cheat sheet
+├── modules/            # old paths from the videos; they point to the chapters
 ├── .devcontainer/      # one-click Codespaces setup
-└── .github/workflows/  # CI: runs every lab end to end on Ubuntu 24.04
+└── .github/workflows/  # CI: runs every chapter's make check on Ubuntu 24.04
 ```
 
 ## Share your win
 
-Finished Module 1 with **3 / 3**? Post it:
+Finished Chapter 01 with **3 / 3**? Post it:
 
 > *The 4-question server checkup: `pwd` · `du -sh * | sort -h` · `grep -rn ERROR logs` · `sha256sum`.
 > I ran it on a server I'd never seen and found 3 problems. Try it.*
@@ -115,7 +113,7 @@ This repo is one course in the **Transformed 2 Succeed (T2S)** membership.
 Subscribe at **[transformed2succeed.com/membership](https://www.transformed2succeed.com/membership)** to get:
 
 - Full access to **all** T2S courses, not just this one
-- New modules and courses as they're released
+- New chapters and courses as they're released
 
 👉 **[Subscribe for access to all courses](https://www.transformed2succeed.com/membership)**
 

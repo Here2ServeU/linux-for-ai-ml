@@ -63,7 +63,7 @@ if running llm-serve; then
   echo "  Fix check: llm-serve is still running. Users are being served."; fixed=$((fixed + 1))
 else
   echo "  Fix check: llm-serve is DOWN. You stopped the model server!"
-  echo "             Start over:  cd ~/linux-for-ai-ml/modules/module-3/scripts && python3 make_lab.py --reset"
+  echo "             Start over:  cd ~/linux-for-ai-ml/chapter-03-keep-it-alive/stage-1-local && python3 make_lab.py --reset"
 fi
 
 if [ "$score" -eq 3 ] && [ "$fixed" -eq 3 ]; then

@@ -58,7 +58,7 @@
 `/var/log` diary · `/tmp` scratch paper · `/dev` devices (GPUs: `/dev/nvidia0`) ·
 `/proc` live feed
 
-## Pre-flight: disk, permissions, secrets (Module 2)
+## Pre-flight: disk, permissions, secrets (Chapter 02)
 
 | Command | What it does |
 |---|---|
@@ -73,7 +73,7 @@
 
 `rwx` = read 4 · write 2 · execute 1. Owner, group, others: `rw-r--r--` = 644.
 
-## Processes (Module 3)
+## Processes (Chapter 03)
 
 | Command | What it does |
 |---|---|

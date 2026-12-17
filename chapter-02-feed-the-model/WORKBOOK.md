@@ -33,7 +33,7 @@ bash setup/doctor.sh
 ## Step 2 · Build the training job
 
 ```bash
-cd ~/linux-for-ai-ml/modules/module-2/scripts
+cd ~/linux-for-ai-ml/chapter-02-feed-the-model/stage-1-local
 python3 make_job.py
 cd ~/ai-job
 cat README-FIRST.txt

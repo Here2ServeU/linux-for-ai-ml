@@ -1,4 +1,6 @@
-# Module 1 · The Machine Under Your Model
+# Chapter 01 · The Machine Under Your Model
+
+**Labels:** Runs free on your laptop · No account, no money · Called **Module 1** in the videos and slides
 
 **Core idea:** a model is just a big file on a Linux computer. Learn to find it
 and read it, and you can fix it.
@@ -16,13 +18,30 @@ and read it, and you can fix it.
 | 05 | Pipes: Small Tools, Big Answers | ~6 min | `du -ah \| sort -rh \| head -3`: one question, one answer. |
 | 06 | Build It: Map a Server You've Never Seen | ~10 min | Find the disk hog, the path typo and the duplicate model. |
 
+
+## The two stages of this chapter
+
+| Stage | Question | Where | Cost | Shortcut |
+|---|---|---|---|---|
+| **1. Do the lab** | Can I solve it myself? | Your laptop (`~/ai-server`) | Free | `make local`, `make reset`, `make clean` |
+| **2. Check it** | Does the whole lab still work, end to end? | Your laptop (a throwaway copy) | Free | `make check` |
+
+**`make` is the shortcut, not the lesson.** Type the commands in the lab below by hand first,
+so you know what each one does. After that, `make help` in this folder lists the shortcuts.
+`make check` solves a throwaway copy of the server and must end with **GREEN**. It never
+touches your own `~/ai-server`. Stages 3 and 4 (ship to the cloud, harden it) start in
+*Zero to AI/ML Systems Engineering*, Chapter 07.
+
+> **Watching the videos?** They show `cd ~/linux-for-ai-ml/modules/module-1/scripts`. That path
+> still works: it points to this chapter's `stage-1-local/` folder.
+
 ---
 
 ## The lab: map a server you've never seen
 
 ### Step 1 · Get the lab, check your machine
 
-Run this inside your Linux shell (no Linux yet? [setup/README.md](../../setup/README.md)):
+Run this inside your Linux shell (no Linux yet? [setup/README.md](../setup/README.md)):
 
 ```bash
 sudo apt update && sudo apt install -y git python3   # other distros: setup/linux.md
@@ -35,7 +54,7 @@ Codespaces users: Git and Python are installed and the repo is already cloned. J
 ### Step 2 · Build the server
 
 ```bash
-cd modules/module-1/scripts && python3 make_server.py
+cd chapter-01-the-machine-under-your-model/stage-1-local && python3 make_server.py
 cd ~/ai-server && cat README-FIRST.txt
 ```
 
@@ -120,7 +139,7 @@ copy, like you just did with `sha256sum`. Measure, prove, then delete.
 ### Practice again
 
 ```bash
-cd ~/linux-for-ai-ml/modules/module-1/scripts && python3 make_server.py --reset
+cd ~/linux-for-ai-ml/chapter-01-the-machine-under-your-model/stage-1-local && python3 make_server.py --reset
 ```
 
 Goal: solve all three in under 5 minutes.
@@ -130,7 +149,7 @@ Goal: solve all three in under 5 minutes.
 Done with the lab? Remove the practice server (about 73 MB):
 
 ```bash
-cd ~/linux-for-ai-ml/modules/module-1/scripts && python3 make_server.py --clean
+cd ~/linux-for-ai-ml/chapter-01-the-machine-under-your-model/stage-1-local && python3 make_server.py --clean
 ```
 
 It only deletes a folder the lab built, and refuses anything else. Built it
